@@ -309,6 +309,9 @@ $renderNotices($notices);
     </div>
     <div class="card-body">
         <div id="sq-alert" class="d-none" role="alert"></div>
+        <div id="sq-validation-error" class="alert alert-danger d-none" role="group" aria-labelledby="sq-validation-message" tabindex="-1">
+            <span id="sq-validation-message"></span>
+        </div>
         <p class="small text-muted mb-2" id="sq-working"></p>
         <fieldset id="sq-fieldset" class="border-0 p-0 m-0">
             <div id="sq-form"></div>

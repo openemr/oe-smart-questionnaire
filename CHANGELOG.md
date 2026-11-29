@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Move keyboard focus to the error summary when questionnaire validation blocks completion.
+
 ## [1.0.0] - 2026-11-26
 
 First public release.
