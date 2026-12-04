@@ -62,9 +62,16 @@ const check = (name, ok, detail = '') => {
     check('form rendered', $('sq-form').querySelectorAll('input, select, textarea').length > 0);
     check('new response is editable', $('sq-fieldset').disabled === false && $('sq-complete').disabled === false);
 
+    $('sq-complete').focus();
     $('sq-complete').click();
     await tick();
-    check('required item blocks completion', requests.length === 0 && $('sq-alert').className.includes('alert-danger'));
+    check('required item blocks completion', requests.length === 0);
+    const validationError = $('sq-validation-error');
+    const validationMessage = window.document.getElementById(validationError?.getAttribute('aria-labelledby'));
+    check('required item moves focus to a visible validation summary', Boolean(validationError
+        && window.document.activeElement === validationError && !validationError.classList.contains('d-none')));
+    check('focused summary is named by the required-answer message', validationError?.getAttribute('role') === 'group'
+        && /Housing stable\?/.test(validationMessage?.textContent ?? '') && $('sq-alert').textContent === '');
 
     const runtime = window.OpenEMRQuestionnaire.runtime;
     runtime.setAnswers('housing', [{ valueKey: 'valueBoolean', value: true }]);
@@ -73,6 +80,7 @@ const check = (name, ok, detail = '') => {
     $('sq-draft').click();
     await tick(); await tick();
     const draft = requests[0]?.body;
+    check('saving a draft clears the validation summary', Boolean(validationError?.classList.contains('d-none')));
     check('draft posts in-progress without id', draft?.status === 'in-progress' && draft.id === undefined, JSON.stringify(draft));
     check('csrf header sent', requests[0]?.headers['X-CSRF-Token'] !== undefined && requests[0].headers['X-CSRF-Token'] !== '');
     check('answer included', JSON.stringify(draft?.item || []).includes('valueBoolean'));

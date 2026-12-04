@@ -236,6 +236,9 @@ saved ones. `Registrar::repairSecret` copies the server's current secret when th
 - **Renderer changes** belong in OpenEMR's runtime. Re-sync `public/assets/runtime/` afterwards (see
   [CONTRIBUTING.md](../CONTRIBUTING.md#vendored-runtime)).
 
+The workspace moves focus to the named error summary above the form when validation blocks
+completion. The runtime supplies inline errors, and save results use the existing live alert.
+
 ## Tests
 
 | Suite | Covers |

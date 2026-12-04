@@ -30,6 +30,8 @@
     const form = el('sq-form');
     const fieldset = el('sq-fieldset');
     const alertBox = el('sq-alert');
+    const validationError = el('sq-validation-error');
+    const validationMessage = el('sq-validation-message');
     const working = el('sq-working');
     const statusBadge = el('sq-status');
     const dirtyBadge = el('sq-dirty');
@@ -80,6 +82,8 @@
     const clearAlert = () => {
         alertBox.className = 'd-none';
         alertBox.textContent = '';
+        validationError.classList.add('d-none');
+        validationMessage.textContent = '';
     };
     const formatDate = (value) => {
         if (!value) {
@@ -255,7 +259,9 @@
             const validation = runtime.validate();
             if (!validation.valid) {
                 const message = validation.issues.map((issue) => issue.message).filter(Boolean).join(' ');
-                showAlert(message || 'Please correct the highlighted fields.', 'danger');
+                validationMessage.textContent = message || 'Please correct the highlighted fields.';
+                validationError.classList.remove('d-none');
+                validationError.focus();
                 return;
             }
         }
